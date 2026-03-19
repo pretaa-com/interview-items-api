@@ -14,7 +14,7 @@ describe("POST /api/items", () => {
     app.use("/api/items", itemsRouter);
   });
 
-  it("same structure: 200, body has sameStructure true and items or itmes", async () => {
+  it("same structure: 200, body has sameStructure true and items or times", async () => {
     const res = await request(app)
       .post("/api/items")
       .send({ a: [1, [1, 1]], b: [2, [2, 2]] })
@@ -22,7 +22,7 @@ describe("POST /api/items", () => {
 
     expect(res.status).toBe(200);
     expect(res.body.sameStructure).toBe(true);
-    const list = res.body.items ?? res.body.itmes;
+    const list = res.body.items ?? res.body.times;
     expect(Array.isArray(list)).toBe(true);
     expect(list.length).toBeGreaterThan(0);
   });
@@ -36,7 +36,7 @@ describe("POST /api/items", () => {
     expect(res.status).toBe(200);
     expect(res.body.sameStructure).toBe(false);
     expect(res.body.items).toBeUndefined();
-    expect(res.body.itmes).toBeUndefined();
+    expect(res.body.times).toBeUndefined();
   });
 
   it("invalid body (non-array a): 400", async () => {
