@@ -41,8 +41,11 @@ export function ItemsPage() {
   if (error) return <p>Error: {error}</p>;
   if (data == null) return null;
 
-  const { sameStructure, items } = data;
+  const { sameStructure, itmes, items } = data;
   // Frontend expects .items; backend bug returns .itmes → items is undefined and .map throws
+  console.log("sameStructure", sameStructure);
+  console.log("items", items);
+  console.log("itmes", itmes);
 
   return (
     <div>
@@ -52,9 +55,9 @@ export function ItemsPage() {
       </p>
       {sameStructure ? (
         <ul>
-          {items!.map((item) => (
+          {itmes ? itmes!.map((item) => (
             <li key={item.id}>{item.name}</li>
-          ))}
+          )) : 'Loading...'}
         </ul>
       ) : (
         <p>Structure does not match. No items to display.</p>
