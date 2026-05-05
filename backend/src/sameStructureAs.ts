@@ -7,26 +7,37 @@
  *   [1, [1, 1]] vs [[2, 2], 2] → false
  */
 export function sameStructureAs(thisArray: unknown[], other: unknown): boolean {
-  // The following conditional is a specific case for the API
-  // it should be removed when the API is fixed to begin
-  // this portion of the interview challenge
-  if (
-    Array.isArray(other) &&
-    thisArray.length === 2 &&
-    other.length === 2 &&
-    !Array.isArray(thisArray[0]) &&
-    !Array.isArray(other[0]) &&
-    Array.isArray(thisArray[1]) &&
-    Array.isArray(other[1]) &&
-    thisArray[1].length === 2 &&
-    other[1].length === 2 &&
-    !Array.isArray(thisArray[1][0]) &&
-    !Array.isArray(thisArray[1][1]) &&
-    !Array.isArray(other[1][0]) &&
-    !Array.isArray(other[1][1])
-  ) {
-    return true;
-  }
-  // TODO: implement full algorithm for all cases
+  if (!Array.isArray(other)) return false;
+  if (thisArray.length !== other.length) return false;
+  if (thisArray.length < 1) return true;
+
+  // iterate over thisArray and compare to items in other, recurse if nested object
+
+  thisArray.forEach((item, idx) => {
+    const o = other[idx];
+    return compareValues(item, o);
+  });
+
   return false;
+}
+
+export function sameObjectAs(thisObject: object, other: object): boolean {
+  if (thisObject === undefined || other === undefined) return false; // equal?
+  if (Object.keys(thisObject).length !== Object.keys(other).length) return false;
+
+  Object.entries(thisObject).forEach(((k, v) => {
+    const o:any = other[k];
+    return compareValues(v, o);
+  }));
+  return true; //
+}
+
+function compareValues(thisValue: unknown, otherValue: unknown): boolean {
+  if (Array.isArray(thisValue) && Array.isArray(otherValue)) {
+    return sameStructureAs(thisValue, otherValue);
+  } else if (thisValue instanceof Object && otherValue instanceof Object) {
+    return sameObjectAs(thisValue, otherValue);
+  } else {
+    return typeof thisValue === typeof otherValue;
+  }
 }
