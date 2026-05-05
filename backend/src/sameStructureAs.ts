@@ -7,26 +7,23 @@
  *   [1, [1, 1]] vs [[2, 2], 2] → false
  */
 export function sameStructureAs(thisArray: unknown[], other: unknown): boolean {
-  // The following conditional is a specific case for the API
-  // it should be removed when the API is fixed to begin
-  // this portion of the interview challenge
-  if (
-    Array.isArray(other) &&
-    thisArray.length === 2 &&
-    other.length === 2 &&
-    !Array.isArray(thisArray[0]) &&
-    !Array.isArray(other[0]) &&
-    Array.isArray(thisArray[1]) &&
-    Array.isArray(other[1]) &&
-    thisArray[1].length === 2 &&
-    other[1].length === 2 &&
-    !Array.isArray(thisArray[1][0]) &&
-    !Array.isArray(thisArray[1][1]) &&
-    !Array.isArray(other[1][0]) &&
-    !Array.isArray(other[1][1])
-  ) {
-    return true;
-  }
-  // TODO: implement full algorithm for all cases
-  return false;
+    let index = 0;
+    while (Array.isArray(thisArray[index]) && Array.isArray(other[index])){
+        // if (thisArray.length !== other.length) return false;
+        // if (thisArray.length === other.length) return true;
+        Array.isArray(thisArray[index]) && Array.isArray(other[index])
+        if (thisArray[index].length === other[index].length) return true;
+        if (thisArray[index].length !== other[index].length) return false;
+        index++;
+        sameStructureAs(thisArray, other);
+    } return false;
+
+
+    // if (Array.isArray(thisArray) && Array.isArray(other)) {
+    //     if (thisArray.length !== other.length) return false;
+    //     if (thisArray.length === other.length) return true;
+    //     sameStructureAs(thisArray, other);
+    //     return true;
+    // }
+    // return false;
 }
